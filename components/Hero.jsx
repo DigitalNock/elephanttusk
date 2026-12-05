@@ -4,9 +4,9 @@ import { useEffect, useRef } from 'react';
 import { gsap, onSiteReady, prefersReducedMotion } from '@/lib/gsap';
 
 const SLIDES = [
-  { small: 'Homes & villas', lines: ['Residential', 'Living'], text: 'Homes shaped around the way you live, finished by one dedicated team.' },
-  { small: 'Offices & retail', lines: ['Commercial', 'Spaces'], text: 'Workplaces and storefronts that look composed and work hard.' },
-  { small: 'Fit-out & finishes', lines: ['Interior', 'Design'], text: 'Stone, wood, paint and glass, designed and fitted as one.' },
+  { small: 'Homes & Villas', lines: ['Residential', 'Living'], text: 'Homes shaped around the way you live, finished by one dedicated team.' },
+  { small: 'Offices & Retail', lines: ['Commercial', 'Spaces'], text: 'Workplaces and storefronts that look composed and work hard.' },
+  { small: 'Fit-out & Finishes', lines: ['Interior', 'Design'], text: 'Stone, wood, paint and glass, designed and fitted as one.' },
 ];
 
 /** Splits a heading into words and single letters (`.c`) for the letter animation. */

@@ -5,7 +5,7 @@
 /* ------------------------------------------------------------------
    Elephant Tusk – site styles (ported from the original HTML build)
    ------------------------------------------------------------------ */
-:root{--i1:url('/images/hero-1.jpg');--i2:url('/images/hero-2.jpg');--i3:url('/images/hero-3.jpg')}
+:root{--i1:url('/images/hero/hero-1.png');--i2:url('/images/hero/hero-2.png');--i3:url('/images/hero/hero-3.png')}
 :root{--bg:#fff;--mist:#f6f3ee;--ink:#1c1a17;--soft:#6b6459;--verde:#a37036;--brass:#d2a465;--line:#e8e1d6;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -56,6 +56,11 @@ nav .cta{border:1px solid currentColor;padding:.3rem 1.1rem;border-radius:99px}
 .in{position:absolute;inset:-4%;background-size:cover;background-position:center}
 .p1{background-image:var(--i1)}.p2{background-image:var(--i2)}.p3{background-image:var(--i3)}
 .pic{width:100%;aspect-ratio:4/3;border-radius:2px;margin-bottom:1.4rem;background-image:var(--i3);background-repeat:no-repeat;background-color:var(--mist)}
+
+
+
+
+
 /* about */
 section.pad{padding:18vh 6vw}
 #about{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
@@ -67,6 +72,8 @@ section.pad{padding:18vh 6vw}
 .ph{position:relative;height:clamp(260px,38vw,460px);margin-top:12vh;border-radius:4px;overflow:hidden}
 .ph canvas{width:100%;height:100%;display:block}
 .ph figcaption{position:absolute;left:1.5rem;bottom:1.2rem;color:#fff;font:400 1.1rem 'Marcellus',serif;text-shadow:0 1px 8px #0006}
+
+
 /* services */
 #svc{position:relative;background:var(--mist);overflow:hidden}
 #svc .head{position:absolute;left:6vw;top:calc(6.5rem + env(safe-area-inset-top,0px));z-index:2}
@@ -78,6 +85,9 @@ section.pad{padding:18vh 6vw}
 .card p{color:var(--soft);font-size:.98rem;line-height:1.6}
 .card ul{list-style:none;padding:0;margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .card li{font-size:.82rem;border:1px solid var(--line);padding:.2rem .8rem;border-radius:99px;color:var(--verde)}
+
+
+
 /* contact */
 #contact{display:grid;grid-template-columns:1fr 1.15fr;gap:6vw}
 #contact h2{font-size:clamp(2.3rem,5vw,4.4rem);margin-bottom:2rem}
@@ -106,8 +116,8 @@ nav div a:not(.cta){display:none}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-
-:root{--s1:url('/images/service-residential.jpg');--s2:url('/images/service-commercial.jpg');--s3:url('/images/service-interiors.jpg')}
+/* place to build */
+:root{--s1:url('/images/place-to-build/residential.png');--s2:url('/images/place-to-build/commercial.png');--s3:url('/images/place-to-build/interior.png')}
 #arch{position:relative;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#0000004d,#0000004d),var(--i2) center/cover}
 .dome{position:absolute;inset:0;background:#e8dac4;clip-path:ellipse(60% 0% at 50% 100%);color:var(--ink);overflow:hidden}
 .arcw{position:absolute;left:0;right:0;top:0;will-change:transform;z-index:2}
@@ -316,3 +326,44 @@ nav a:hover{opacity:1;color:#d2a465}
 nav .logo-full{height:60px;width:auto}
 .fb img.logo-full{width:300px;background:#fff;padding:8px;border-radius:6px}
 @media(max-width:600px){nav .logo-full{height:48px}.fb img.logo-full{width:260px}}
+
+/* concept section: forest greenery backdrop (text area kept light and readable) */
+#conc .ctrack{position:relative;z-index:2}
+.cbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.cbg-img{position:absolute;inset:-6%;background:url('/images/forest.webp') center/cover no-repeat;filter:saturate(.9) blur(1.5px)}
+.cbg-veil{position:absolute;inset:0;background:
+  radial-gradient(ellipse 58% 62% at 50% 52%,rgba(246,243,238,.95) 0%,rgba(246,243,238,.9) 45%,rgba(246,243,238,.72) 75%,rgba(246,243,238,.5) 100%),
+  linear-gradient(180deg,rgba(246,243,238,.35),rgba(246,243,238,0) 30%,rgba(246,243,238,0) 70%,rgba(246,243,238,.45))}
+.cbg-rays{position:absolute;inset:-20% -10%;mix-blend-mode:soft-light;opacity:.55;
+  background:
+    radial-gradient(circle at 78% 8%,rgba(255,244,190,.95) 0,rgba(255,236,160,.35) 14%,transparent 34%),
+    repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,246,200,.45) 46px 70px,transparent 70px 130px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 78% 0%,#000 10%,transparent 70%);
+          mask-image:radial-gradient(ellipse 70% 80% at 78% 0%,#000 10%,transparent 70%);
+  animation:crays 9s ease-in-out infinite alternate}
+@keyframes crays{from{opacity:.4;transform:translateX(-1.5%)}to{opacity:.65;transform:translateX(1.5%)}}
+@media(prefers-reduced-motion:reduce){.cbg-rays{animation:none}}
+
+/* walking elephant (concept section): behind the front bushes, in front of the backdrop */
+.ele{position:absolute;left:0;bottom:1.5vh;z-index:4;height:clamp(170px,34vh,380px);aspect-ratio:620/440;pointer-events:none;will-change:transform}
+.ele .el-flip{width:100%;height:100%;transform-origin:50% 50%}
+.ele svg{width:100%;height:100%;overflow:visible;display:block}
+.ele .el-far{filter:brightness(.62)}
+@media(max-width:860px){.ele{height:clamp(140px,24vh,240px);bottom:1vh}}
+.rm .ele{position:absolute;bottom:0}
+
+/* real elephant (cut from video) standing in the forest */
+.rele{position:absolute;left:3vw;bottom:-1.5vh;z-index:4;height:clamp(220px,42vh,470px);aspect-ratio:359/274;pointer-events:none;transform-origin:30% 100%;will-change:transform}
+.rele canvas{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(20,30,10,.18)) saturate(.95) contrast(1.03)}
+.rele-shadow{position:absolute;left:2%;right:30%;bottom:3%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(18,28,12,.45),rgba(18,28,12,0) 70%);filter:blur(6px)}
+@media(max-width:860px){.rele{height:clamp(160px,30vh,280px);left:0}}
+.rm .rele{bottom:0}
+
+/* standing elephant photo (replaces the video cut-out) */
+.rele--static{aspect-ratio:auto;height:clamp(230px,44vh,500px);bottom:-1vh;left:2vw;transform-origin:45% 100%}
+.rele--static .rele-sway{height:100%;transform-origin:50% 100%}
+.rele--static .rele-flip{height:100%;transform:scaleX(-1)} /* faces into the page */
+.rele--static .rele-img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%;
+  filter:drop-shadow(0 10px 14px rgba(20,30,10,.22)) sepia(.08) saturate(1.02) brightness(.98);user-select:none}
+.rele--static .rele-shadow{left:8%;right:8%;bottom:1%;height:7%}
+@media(max-width:860px){.rele--static{height:clamp(170px,30vh,300px);left:0}}

@@ -60,7 +60,10 @@ export default function About() {
         </div>
       </div>
       <figure className="ph" style={{ gridColumn: '1/-1' }}>
-        <div className="in" style={{ backgroundImage: 'var(--i3)', backgroundPosition: 'center 70%' }} />
+        <div
+            className="in"
+            style={{ backgroundImage: "url('/images/abt-us.png')", backgroundPosition: 'center 70%' }}
+          />
         <figcaption>Every surface chosen, cut and fitted by us.</figcaption>
       </figure>
     </section>

@@ -1,16 +1,21 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { gsap, prefersReducedMotion } from '@/lib/gsap';
-import { SOLUTION_SVGS } from '@/lib/solutionSvgs';
+import { gsap, prefersReducedMotion } from '@/lib/gsap'; 
 import { NavLink } from './Navbar';
 
+const IMG = '/images/complete-construction-solutions/';
+
 const PANELS = [
-  { title: 'Gypsum & Ready Mix Plaster', text: 'Smooth, consistent wall and ceiling finishes, supplied and applied by our own crews.', bg: '#5e2b22' },
-  { title: 'Tile Adhesives', text: 'A strong, lasting bond for tiles, marble and granite, matched to every surface.', bg: '#ead0bd', dark: true },
-  { title: 'Waterproofing', text: 'Membranes and coatings for roofs, bathrooms and basements, applied with care.', bg: '#5f7762' },
-  { title: 'Grouts & Construction Chemicals', text: 'Grouts, sealants and repair chemicals that keep every joint clean and protected.', bg: '#a37036' },
-  { title: 'Turnkey Application Services', text: 'One team to plan, supply, apply and hand over, so you deal with a single contact.', bg: '#2a2623' },
+  { title: 'Gypsum & Ready Mix Plaster', text: 'Smooth, consistent wall and ceiling finishes, supplied and applied by our own crews.', bg: '#5e2b22', img: IMG + 'gypsum-and-ready-mix-plaster.png'},
+
+  { title: 'Tile Adhesives', text: 'A strong, lasting bond for tiles, marble and granite, matched to every surface.', bg: '#ead0bd', dark: true, img: IMG + 'tile-adhesives.png' },
+
+  { title: 'Waterproofing', text: 'Membranes and coatings for roofs, bathrooms and basements, applied with care.', bg: '#5f7762', img: IMG + 'waterproofing.png' },
+
+  { title: 'Grouts & Construction Chemicals', text: 'Grouts, sealants and repair chemicals that keep every joint clean and protected.', bg: '#a37036', img: IMG + 'grouts-and-construction-chemicals.png' },
+
+  { title: 'Turnkey Application Services', text: 'One team to plan, supply, apply and hand over, so you deal with a single contact.', bg: '#2a2623', img: IMG + 'turnkey-application-services.png' },
 ];
 const LIST = ['Gypsum & Ready Mix Plaster', 'Tile Adhesives', 'Waterproofing', 'Grouts & Construction Chemicals', 'Turnkey Application Services'];
 
@@ -77,9 +82,11 @@ export default function Solutions() {
           <NavLink to="contact" className="lk">Request a quote &rarr;</NavLink>
         </div>
         <div className="rp">
-          {PANELS.map((p, i) => (
+          {PANELS.map((p) => (
             <div key={p.title} className={`sd${p.dark ? ' dk' : ''}`} style={{ '--bg': p.bg }}>
-              <div className="fig" dangerouslySetInnerHTML={{ __html: SOLUTION_SVGS[i] }} />
+              <div className="fig">
+                <img src={p.img} alt={p.title} />
+              </div>
               <div className="cap">
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>

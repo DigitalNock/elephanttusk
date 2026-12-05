@@ -5,10 +5,13 @@ import * as THREE from 'three';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 
 const CARDS = [
-  { title: 'Interiors', text: 'Complete design and fit-out for homes, offices and retail spaces.', tags: ['Residential', 'Commercial'], pic: { backgroundSize: 'cover', backgroundPosition: '50% 60%' } },
-  { title: 'Marble, Granite & Tiles', text: 'Premium stone and tile supplied and installed by our own fitters.', tags: ['Marble', 'Granite', 'Tiles', 'With installation'], pic: { backgroundSize: '300%', backgroundPosition: '50% 12%' } },
-  { title: 'Furniture', text: 'Made-to-measure pieces built for how each space is used.', tags: ['Residential', 'Commercial'], pic: { backgroundSize: '230%', backgroundPosition: '12% 88%' } },
-  { title: 'Paint & Glass Partitions', text: 'Paint supplied and applied cleanly, plus glass partitions that open up a room.', tags: ['Paint supply & apply', 'Glass partition work'], pic: { backgroundImage: 'var(--i2)', backgroundSize: '210%', backgroundPosition: '88% 28%' } },
+  { title: 'Interiors', text: 'Complete design and fit-out for homes, offices and retail spaces.', tags: ['Residential', 'Commercial'], pic: { backgroundImage: "url('/images/what-we-build/interiors.png')", backgroundSize: 'cover', backgroundPosition: '50% 60%' } },
+
+  { title: 'Marble, Granite & Tiles', text: 'Premium stone and tile supplied and installed by our own fitters.', tags: ['Marble', 'Granite', 'Tiles', 'With installation'], pic: { backgroundImage: "url('/images/what-we-build/marble-granite-and-tiles.png')", backgroundSize: '300%', backgroundPosition: '50% 12%' } },
+
+  { title: 'Furniture', text: 'Made-to-measure pieces built for how each space is used.', tags: ['Residential', 'Commercial'], pic: { backgroundImage: "url('/images/what-we-build/furniture.png')", backgroundSize: '230%', backgroundPosition: '12% 88%' } },
+
+  { title: 'Paint & Glass Partitions', text: 'Paint supplied and applied cleanly, plus glass partitions that open up a room.', tags: ['Paint supply & apply', 'Glass partition work'], pic: { backgroundImage: "url('/images/what-we-build/paint-and-glass-partitions.png')", backgroundSize: '210%', backgroundPosition: '88% 28%' } },
 ];
 
 const COLORS = [0xa37036, 0xd2a465, 0x1c1a17, 0xd8c3a5];
