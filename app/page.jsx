@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import { ScrollTrigger } from '@/lib/gsap';
+import { ScrollTrigger, onSiteReady } from '@/lib/gsap';
+import { navigateTo } from '@/lib/navigation';
 import SiteProvider from '@/components/SiteProvider';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -33,6 +34,23 @@ export default function Home() {
     return () => {
       clearTimeout(t);
       window.removeEventListener('load', refresh);
+    };
+  }, []);
+
+  // arriving from an inner page as /#about, /#contact ...: scroll there once the preloader is done
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    let t;
+    const off = onSiteReady(() => {
+      t = setTimeout(() => {
+        navigateTo(id === 'hero' ? 'top' : id);
+        history.replaceState(null, '', '/');
+      }, 150);
+    });
+    return () => {
+      off();
+      clearTimeout(t);
     };
   }, []);
 

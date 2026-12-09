@@ -2,20 +2,25 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap, onSiteReady, prefersReducedMotion } from '@/lib/gsap';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 const SLIDES = [
-  { small: 'Homes & Villas', lines: ['Residential', 'Living'], text: 'Homes shaped around the way you live, finished by one dedicated team.' },
-  { small: 'Offices & Retail', lines: ['Commercial', 'Spaces'], text: 'Workplaces and storefronts that look composed and work hard.' },
-  { small: 'Fit-out & Finishes', lines: ['Interior', 'Design'], text: 'Stone, wood, paint and glass, designed and fitted as one.' },
+  { small: 'Homes & Villas', lines: ['Residential', 'Living'], text: 'Homes shaped around the way you live, finished by one dedicated team.', href: ROUTES.residential },
+  { small: 'Offices & Retail', lines: ['Commercial', 'Spaces'], text: 'Workplaces and storefronts that look composed and work hard.', href: ROUTES.commercial },
+  { small: 'Fit-out & Finishes', lines: ['Interior', 'Design'], text: 'Stone, wood, paint and glass, designed and fitted as one.', href: ROUTES.interiors },
 ];
 
-/** Splits a heading into words and single letters (`.c`) for the letter animation. */
+/* each heading line gets its own clipping mask, so a line that slides up
+   disappears on its own instead of sliding into the line above it */
+const LINE_MASK = { display: 'block', overflow: 'hidden', paddingBottom: '.12em', marginBottom: '-.12em' };
+
+/** Splits a heading into lines, words and single letters (`.c`) for the letter animation. */
 function SplitHeading({ lines }) {
   return (
     <h1>
       {lines.map((line, li) => (
-        <span key={li} style={{ display: 'contents' }}>
-          {li > 0 && <br />}
+        <span key={li} className="hl" style={LINE_MASK}>
           {line.split(' ').map((word, wi) => (
             <span key={wi} style={{ whiteSpace: 'nowrap' }}>
               {wi > 0 && ' '}
@@ -53,19 +58,20 @@ export default function Hero() {
       const first = slides[0];
       const rest = slides.slice(1);
 
+      gsap.set(rest, { autoAlpha: 0 });
       rest.forEach((sl) => {
         gsap.set(sl.querySelectorAll('.c'), { yPercent: 110 });
-        gsap.set(sl.querySelectorAll('p,small'), { opacity: 0, y: 20 });
+        gsap.set(sl.querySelectorAll('p,small,.mbtn'), { opacity: 0, y: 20 });
       });
       const introTxt = gsap.from(first.querySelectorAll('.c'), {
         yPercent: 110, duration: 1.1, stagger: 0.03, ease: 'power4.out', paused: true,
       });
-      gsap.set(first.querySelectorAll('p,small'), { opacity: 0, y: 20 });
+      gsap.set(first.querySelectorAll('p,small,.mbtn'), { opacity: 0, y: 20 });
       gsap.set(ims.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
 
       offReady = onSiteReady(() => {
         introTxt.play();
-        gsap.to(first.querySelectorAll('p,small'), { opacity: 1, y: 0, duration: 1, delay: 0.5, ease: 'power3.out' });
+        gsap.to(first.querySelectorAll('p,small,.mbtn'), { opacity: 1, y: 0, duration: 1, delay: 0.5, ease: 'power3.out' });
       });
 
       if (reduce) {
@@ -88,22 +94,33 @@ export default function Hero() {
         defaults: { ease: 'power3.inOut' },
       });
 
+      // per change: old text leaves -> old slide hidden -> image wipes -> new text rises (overlapping the wipe)
+      const HOLD = 0.9; // how long each slide stays before the next change (scroll distance)
+      let at = 0;
       slides.forEach((sl, i) => {
+        const chars = sl.querySelectorAll('.c');
+        const extras = sl.querySelectorAll('p,small,.mbtn');
+
         if (i > 0) {
-          tl.set(sl, { opacity: 1 }, '>');
-          tl.to(sl.querySelectorAll('.c'), { yPercent: 0, stagger: 0.02, duration: 0.8 }, '<');
-          tl.to(sl.querySelectorAll('p,small'), { opacity: 1, y: 0, duration: 0.6 }, '<.3');
+          tl.set(sl, { autoAlpha: 1 }, at);
+          tl.fromTo(chars, { yPercent: 110 }, { yPercent: 0, stagger: 0.02, duration: 0.8, ease: 'power3.out' }, at);
+          tl.fromTo(extras, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, at + 0.3);
+          at += 0.8;
         }
+
         if (i < slides.length - 1) {
-          tl.to({}, { duration: 0.9 });
-          tl.to(sl.querySelectorAll('.c'), { yPercent: -110, stagger: 0.015, duration: 0.6 });
-          tl.to(sl.querySelectorAll('p,small'), { opacity: 0, y: -20, duration: 0.4 }, '<');
-          tl.fromTo(ims[i + 1], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1 }, '<');
-          tl.fromTo(ims[i + 1].querySelector('.in'), { scale: 1.3 }, { scale: 1, duration: 1.1 }, '<');
-          tl.to(ims[i].querySelector('.in'), { scale: 1.12, duration: 1.1 }, '<');
-          tl.set(sl, { opacity: 0 }, '>');
+          const out = at + HOLD;
+          const textOut = 0.5 + chars.length * 0.012;
+          tl.to(chars, { yPercent: -110, stagger: 0.012, duration: 0.5, ease: 'power3.in' }, out);
+          tl.to(extras, { opacity: 0, y: -20, duration: 0.35, ease: 'power2.in' }, out);
+          tl.set(sl, { autoAlpha: 0 }, out + textOut); // nothing of this slide is left on screen
+          tl.fromTo(ims[i + 1], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1 }, out + 0.15);
+          tl.fromTo(ims[i + 1].querySelector('.in'), { scale: 1.3 }, { scale: 1, duration: 1.1 }, out + 0.15);
+          tl.to(ims[i].querySelector('.in'), { scale: 1.12, duration: 1.1 }, out + 0.15);
+          at = out + 0.15 + 0.7; // next text starts while the wipe is finishing
         }
       });
+      tl.to({}, { duration: 0.4 }); // short rest on the last slide before the section ends
     }, wrapRef);
 
     return () => {
@@ -121,6 +138,7 @@ export default function Hero() {
             <small>{s.small}</small>
             <SplitHeading lines={s.lines} />
             <p>{s.text}</p>
+            <MoreLink href={s.href} variant="light">Explore {s.lines[0]}</MoreLink>
           </div>
         ))}
         <div className="frame">

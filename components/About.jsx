@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 const STATS = [
   { n: 15, label: 'Years of craft' },
@@ -9,7 +11,9 @@ const STATS = [
   { n: 100, label: '% in-house teams' },
 ];
 
-export default function About() {
+
+ 
+export default function About({ showMore = true }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -58,14 +62,21 @@ export default function About() {
             </div>
           ))}
         </div>
+         {showMore && <MoreLink href={ROUTES.about} className="mt">More about us</MoreLink>}
       </div>
       <figure className="ph" style={{ gridColumn: '1/-1' }}>
         <div
             className="in"
-            style={{ backgroundImage: "url('/images/abt-us.png')", backgroundPosition: 'center 70%' }}
+            style={{ backgroundImage: "url('/images/abt-us.webp')", backgroundPosition: 'center 70%' }}
           />
         <figcaption>Every surface chosen, cut and fitted by us.</figcaption>
       </figure>
+
+    
     </section>
+     
   );
+
+
+   
 }

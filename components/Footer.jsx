@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fa6';
 import { IMAGES, SITE } from '@/lib/site';
 import { NavLink } from './Navbar';
+import { ROUTES } from '@/lib/routes';
 import { useSite } from './SiteProvider';
 
 const SOCIAL = [
@@ -18,21 +19,21 @@ const SOCIAL = [
 
 const QUICK = [
   { to: 'top', label: 'Home', Icon: FaHouse },
-  { to: 'about', label: 'About Us', Icon: FaCircleInfo },
-  { to: 'proj', label: 'Projects', Icon: FaDiagramProject },
-  { enq: 'Career / Job enquiry', label: 'Career', Icon: FaBriefcase },
-  { to: 'clients', label: 'Clients', Icon: FaHandshake },
-  { to: 'contact', label: 'Contact Us', Icon: FaEnvelopeOpenText },
+  { to: 'about', page: ROUTES.about, label: 'About Us', Icon: FaCircleInfo },
+  { to: 'proj', page: ROUTES.projectsCompleted, label: 'Projects', Icon: FaDiagramProject },
+  { to: 'career', page: ROUTES.career, label: 'Career', Icon: FaBriefcase },
+  { to: 'clients', page: ROUTES.clients, label: 'Clients', Icon: FaHandshake },
+  { to: 'contact', page: ROUTES.contact, label: 'Contact Us', Icon: FaEnvelopeOpenText },
 ];
 
 const SERVICES = [
-  { to: 'slide', i: 0, label: 'Residential', Icon: FaHouseChimney },
-  { to: 'slide', i: 1, label: 'Commercial', Icon: FaBuilding },
-  { to: 'slide', i: 2, label: 'Interiors', Icon: FaCouch },
-  { to: 'svcw', label: 'Marble, Granite & Tiles', Icon: FaBorderAll },
-  { to: 'svcw', label: 'Furniture', Icon: FaChair },
-  { to: 'svcw', label: 'Paint Supply & Apply', Icon: FaPaintRoller },
-  { to: 'svcw', label: 'Glass Partition Work', Icon: FaTableCellsLarge },
+  { to: 'slide', i: 0, page: ROUTES.residential, label: 'Residential', Icon: FaHouseChimney },
+  { to: 'slide', i: 1, page: ROUTES.commercial, label: 'Commercial', Icon: FaBuilding },
+  { to: 'slide', i: 2, page: ROUTES.interiors, label: 'Interiors', Icon: FaCouch },
+  { to: 'svcw', page: ROUTES.marble, label: 'Marble, Granite & Tiles', Icon: FaBorderAll },
+  { to: 'svcw', page: ROUTES.furniture, label: 'Furniture', Icon: FaChair },
+  { to: 'svcw', page: ROUTES.paintGlass, label: 'Paint Supply & Apply', Icon: FaPaintRoller },
+  { to: 'svcw', page: ROUTES.paintGlass, label: 'Glass Partition Work', Icon: FaTableCellsLarge },
 ];
 
 const icon = (Icon) => <Icon className="fai" aria-hidden="true" />;
@@ -46,7 +47,7 @@ export default function Footer() {
         {icon(l.Icon)}<span>{l.label}</span>
       </a>
     ) : (
-      <NavLink to={l.to} index={l.i} href="#">
+      <NavLink to={l.to} index={l.i} page={l.page} href="#">
         {icon(l.Icon)}<span>{l.label}</span>
       </NavLink>
     );

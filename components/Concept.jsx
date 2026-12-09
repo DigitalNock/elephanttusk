@@ -5,6 +5,8 @@ import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { IMAGES } from '@/lib/site';
 import { initConceptFlowers, ELEPHANT_PARALLAX } from '@/lib/conceptFlowers';
 import StandingElephant from './StandingElephant';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 export default function Concept() {
   const wrapRef = useRef(null);
@@ -22,7 +24,7 @@ export default function Concept() {
     let stopFlowers = () => {};
 
     const ctx = gsap.context(() => {
-      gsap.from('.c1 .eb,.c1 h2,.c1 .l,.c1 .em', {
+      gsap.from('.c1 .eb,.c1 h2,.c1 .l,.c1 .mbtn,.c1 .em', {
         opacity: 0, y: 30, stagger: 0.12, duration: 1, ease: 'power3.out',
         scrollTrigger: { trigger: sec, start: 'top 70%' },
       });
@@ -45,7 +47,7 @@ export default function Concept() {
         .to(trackRef.current, { x: () => -window.innerWidth, duration: 1 }, 0)
         .fromTo('.big span', { xPercent: 45, opacity: 0 }, { xPercent: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'power2.out' }, 0.35)
         .fromTo('.cimg', { xPercent: 125 }, { xPercent: 0, duration: 0.5, ease: 'power2.out' }, 0.45)
-        .fromTo('.in3', { xPercent: -10 }, { xPercent: 10, duration: 1 }, 0)
+        .fromTo('.in3', { xPercent: -3 }, { xPercent: 3, duration: 1 }, 0)
         .fromTo('.cbg-img', { xPercent: -4, scale: 1.12 }, { xPercent: 4, scale: 1.04, duration: 1 }, 0)
         // elephant stands deeper in the forest: it drifts slower than the text
         .to(eleRef.current, { x: () => -window.innerWidth * ELEPHANT_PARALLAX, scale: 1.05, duration: 1 }, 0);
@@ -73,6 +75,7 @@ export default function Concept() {
               Inspired by natural stone and warm timber, we bring marble, granite, tiles, furniture, paint and glass
               together into one considered, lasting space.
             </p>
+            {/* <MoreLink href={ROUTES.concept} className="mt">Discover our concept</MoreLink> */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="em" src={IMAGES.logo} alt="" />
           </div>
@@ -84,7 +87,7 @@ export default function Concept() {
               <span>Imagination</span>
             </h2>
             <figure className="cimg">
-              <div className="in3" style={{ backgroundImage: "url('/images/concept.png')" }} />
+              <div className="in3" style={{ backgroundImage: "url('/images/concept-elephant.webp')" }} />
             </figure>
           </div>
         </div>

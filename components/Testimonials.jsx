@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 const QUOTES = [
   { q: 'We had three contractors for one house. Elephant Tusk did the marble, the paint and the furniture, and the finish was beautifully even throughout.', name: 'Anita Rao', role: 'Homeowner, Bengaluru' },
@@ -16,6 +18,7 @@ export default function Testimonials() {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
+    const countEl = countRef.current; // kept so a late scroll update never reads a cleared ref
     const ctx = gsap.context(() => {
       const qs = gsap.utils.toArray('.tq');
       gsap.set(qs, { opacity: 0, y: 50 });
@@ -30,7 +33,7 @@ export default function Testimonials() {
           start: 'top top',
           end: 'bottom bottom',
           scrub: 0.8,
-          onUpdate: (s) => (countRef.current.textContent = '0' + Math.min(3, Math.floor(s.progress * 3) + 1)),
+          onUpdate: (s) => countEl && (countEl.textContent = '0' + Math.min(3, Math.floor(s.progress * 3) + 1)),
         },
       });
       qs.forEach((q, i) => {
@@ -62,6 +65,7 @@ export default function Testimonials() {
         <div className="tn" aria-hidden="true">
           <span ref={countRef}>01</span> / 03
         </div>
+        <MoreLink href={ROUTES.testimonials} variant="light" className="tmore">Read all stories</MoreLink>
       </section>
     </div>
   );

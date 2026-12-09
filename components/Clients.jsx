@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 // placeholder client marks – swap names / SVG paths for real logos
 const CLIENTS = [
@@ -110,6 +112,7 @@ export default function Clients() {
       <div className="clh">
         <h2>Trusted by owners, builders and brands</h2>
         <div className="cla">
+          <MoreLink href={ROUTES.clients} className="clm">View all clients</MoreLink>
           <button aria-label="Previous logos" onClick={() => nudgeRef.current(1)}>
             <Arrow d="M10 3 5 8l5 5" />
           </button>

@@ -3,19 +3,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '@/lib/gsap'; 
 import { NavLink } from './Navbar';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 const IMG = '/images/complete-construction-solutions/';
 
 const PANELS = [
-  { title: 'Gypsum & Ready Mix Plaster', text: 'Smooth, consistent wall and ceiling finishes, supplied and applied by our own crews.', bg: '#5e2b22', img: IMG + 'gypsum-and-ready-mix-plaster.png'},
+  { title: 'Gypsum & Ready Mix Plaster', href: ROUTES.gypsum, text: 'Smooth, consistent wall and ceiling finishes, supplied and applied by our own crews.', bg: '#5e2b22', img: IMG + 'gypsum-and-ready-mix-plaster.webp'},
 
-  { title: 'Tile Adhesives', text: 'A strong, lasting bond for tiles, marble and granite, matched to every surface.', bg: '#ead0bd', dark: true, img: IMG + 'tile-adhesives.png' },
+  { title: 'Tile Adhesives', href: ROUTES.tileAdhesives, text: 'A strong, lasting bond for tiles, marble and granite, matched to every surface.', bg: '#ead0bd', dark: true, img: IMG + 'tile-adhesives.webp' },
 
-  { title: 'Waterproofing', text: 'Membranes and coatings for roofs, bathrooms and basements, applied with care.', bg: '#5f7762', img: IMG + 'waterproofing.png' },
+  { title: 'Waterproofing', href: ROUTES.waterproofing, text: 'Membranes and coatings for roofs, bathrooms and basements, applied with care.', bg: '#5f7762', img: IMG + 'waterproofing.webp' },
 
-  { title: 'Grouts & Construction Chemicals', text: 'Grouts, sealants and repair chemicals that keep every joint clean and protected.', bg: '#a37036', img: IMG + 'grouts-and-construction-chemicals.png' },
+  { title: 'Grouts & Construction Chemicals', href: ROUTES.grouts, text: 'Grouts, sealants and repair chemicals that keep every joint clean and protected.', bg: '#a37036', img: IMG + 'grouts-and-construction-chemicals.webp' },
 
-  { title: 'Turnkey Application Services', text: 'One team to plan, supply, apply and hand over, so you deal with a single contact.', bg: '#2a2623', img: IMG + 'turnkey-application-services.png' },
+  { title: 'Turnkey Application Services', href: ROUTES.turnkey, text: 'One team to plan, supply, apply and hand over, so you deal with a single contact.', bg: '#2a2623', img: IMG + 'turnkey-application-services.webp' },
 ];
 const LIST = ['Gypsum & Ready Mix Plaster', 'Tile Adhesives', 'Waterproofing', 'Grouts & Construction Chemicals', 'Turnkey Application Services'];
 
@@ -88,7 +90,10 @@ export default function Solutions() {
                 <img src={p.img} alt={p.title} />
               </div>
               <div className="cap">
-                <h3>{p.title}</h3>
+                <div>
+                  <h3>{p.title}</h3>
+                  <MoreLink href={p.href} variant={p.dark ? 'dark' : 'light'} className="sm">Know more</MoreLink>
+                </div>
                 <p>{p.text}</p>
               </div>
             </div>

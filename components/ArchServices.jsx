@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { gsap, prefersReducedMotion, tweenScrollTo } from '@/lib/gsap';
 import { IMAGES } from '@/lib/site';
 import { archNav } from '@/lib/navigation';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 const SERVICES = [
   {
@@ -11,18 +14,21 @@ const SERVICES = [
     img: 'var(--s1)',
     text: 'Villas, apartments and independent homes, designed, built and finished by one team that answers for every detail.',
     tags: 'Design & build · Stone & tiles · Furniture',
+    href: ROUTES.residential,
   },
   {
     title: 'Commercial Spaces',
     img: 'var(--s2)',
     text: 'Offices, showrooms and retail floors fitted out for your brand, your footfall and the way your team actually works.',
     tags: 'Glass partitions · Paint & finishes · Fit-out',
+    href: ROUTES.commercial,
   },
   {
     title: 'Interior Craft',
     img: 'var(--s3)',
     text: 'Warm, considered rooms: timber, marble and granite, made-to-measure furniture and flawless paintwork.',
     tags: 'Marble & granite · Furniture · Paint supply & apply',
+    href: ROUTES.interiors,
   },
 ];
 
@@ -40,7 +46,9 @@ export default function ArchServices() {
   const barRef = useRef(null);
   const curRef = useRef(null);
   const nextRef = useRef(null);
+  const moreRef = useRef(null);
   const stepRef = useRef(() => {});
+  const router = useRouter();
 
   useEffect(() => {
     const reduce = prefersReducedMotion();
@@ -48,6 +56,11 @@ export default function ArchServices() {
     const dm = domeRef.current;
     const arc = arcRef.current;
     const inner = innerRef.current;
+    // keep the elements themselves: React clears refs before this effect's cleanup runs,
+    // and a last scroll update can still fire while you leave the page
+    const bar = barRef.current;
+    const curEl = curRef.current;
+    const nextEl = nextRef.current;
     const D = { k: 0 };
     let disposed = false;
 
@@ -147,8 +160,14 @@ export default function ArchServices() {
           .fromTo(lns[i], { yPercent: -110 }, { yPercent: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, at + 0.25);
       });
       cur = i;
-      curRef.current.textContent = pad(i + 1);
-      nextRef.current.textContent = pad(((i + 1) % S.length) + 1);
+      // one shared button: point it at the service now on screen
+      if (moreRef.current) {
+        moreRef.current.href = SERVICES[i].href;
+        moreRef.current.querySelector('span').textContent = `Explore ${SERVICES[i].title}`;
+        gsap.fromTo(moreRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.7, ease: 'power3.out' });
+      }
+      if (curEl) curEl.textContent = pad(i + 1);
+      if (nextEl) nextEl.textContent = pad(((i + 1) % S.length) + 1);
     }
 
     const startSlider = () =>
@@ -217,7 +236,7 @@ export default function ArchServices() {
             const i = p < U1 ? 0 : Math.min(S.length - 1, Math.floor((p - U1) / SEG));
             want = i;
             if (started && !busy && cur !== i) go(i);
-            barRef.current.style.width = (p < U1 ? 0 : Math.min(1, (p - U1 - i * SEG) / SEG) * 100) + '%';
+            if (bar) bar.style.width = (p < U1 ? 0 : Math.min(1, (p - U1 - i * SEG) / SEG) * 100) + '%';
           },
         },
       });
@@ -284,6 +303,18 @@ export default function ArchServices() {
                     </svg>
                   </button>
                 </div>
+                <MoreLink
+                  ref={moreRef}
+                  href={SERVICES[0].href}
+                  className="smore"
+                  onClick={(e) => {
+                    // the href is swapped as slides change, so route to whatever it says now
+                    e.preventDefault();
+                    router.push(e.currentTarget.getAttribute('href'));
+                  }}
+                >
+                  Explore {SERVICES[0].title}
+                </MoreLink>
               </div>
             </div>
           </div>

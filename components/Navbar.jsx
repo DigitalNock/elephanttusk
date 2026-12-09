@@ -1,6 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { SERVICES as SERVICE_PAGES, serviceHref } from '@/lib/innerservice';
+import { ROUTES } from '@/lib/routes';
 import { gsap, ScrollTrigger, onSiteReady } from '@/lib/gsap';
 import { IMAGES, SITE } from '@/lib/site';
 import { useSite } from './SiteProvider';
@@ -11,16 +15,47 @@ const Chevron = ({ size }) => (
   </svg>
 );
 
-const SERVICES = [
-  { label: 'Residential', i: 0 },
-  { label: 'Commercial', i: 1 },
-  { label: 'Interiors', i: 2 },
+// built from lib/innerservice.js, so every service page in that file appears here automatically
+const SERVICES = SERVICE_PAGES.map((s) => ({
+  label: s.menuLabel || s.title,
+  page: serviceHref(s.slug),
+}));
+const PROJECTS = [
+  { label: 'Completed Projects', page: ROUTES.projectsCompleted },
+  { label: 'On-going Projects', page: ROUTES.projectsOngoing },
 ];
-const PROJECTS = ['Completed Projects', 'On-going Projects'];
 
-/** Anchor that scrolls to a section instead of following the hash. */
-export function NavLink({ to, index, href, children, className, ...rest }) {
-  const { go } = useSite();
+/** Same-page section id for each scroll target. */
+const sectionId = (to) => (to === 'top' ? '' : to === 'slide' ? 'pwa' : to);
+
+/**
+ * With `page`: always opens that inner page (e.g. Services -> /services/residential).
+ * Without `page`, on the home page: scrolls to the section instead of following the hash.
+ * Without `page`, on inner pages: goes back to the home page at that section
+ * (full load, so the home animations start fresh).
+ */
+export function NavLink({ to, index, href, page, children, className, ...rest }) {
+  const { go, setMenuOpen } = useSite();
+  const onHome = usePathname() === '/';
+  const close = () => setMenuOpen(false);
+
+  // links that have an inner page (Services) always open that page, on every page
+  if (page)
+    return (
+      <Link href={page} className={className} {...rest} onClick={close}>
+        {children}
+      </Link>
+    );
+
+  if (!onHome) {
+    const id = sectionId(to);
+    return (
+      <a href={id ? `/#${id}` : '/'} className={className} {...rest} onClick={close}>
+        {children}
+      </a>
+    );
+  }
+
   return (
     <a
       href={href || (to === 'top' ? '#hero' : to === 'slide' ? '#pwa' : `#${to}`)}
@@ -40,6 +75,7 @@ export default function Navbar() {
   const { menuOpen, setMenuOpen, openEnquiry } = useSite();
   const [openDd, setOpenDd] = useState(null);
   const navRef = useRef(null);
+  const onHome = usePathname() === '/';
 
   // close desktop dropdowns on outside click / Escape
   useEffect(() => {
@@ -55,6 +91,7 @@ export default function Navbar() {
 
   // hidden until the preloader finishes, then turns solid after the hero
   useEffect(() => {
+    if (!onHome) return; // inner pages: no preloader, show the bar straight away
     const nav = navRef.current;
     gsap.set(nav, { yPercent: -100, opacity: 0 });
     const off = onSiteReady(() => gsap.to(nav, { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' }));
@@ -69,7 +106,7 @@ export default function Navbar() {
       off();
       st.kill();
     };
-  }, []);
+  }, [onHome]);
 
   // toggle via classList so React re-renders never wipe GSAP's "solid" class
   useEffect(() => {
@@ -109,26 +146,26 @@ export default function Navbar() {
 
         <ul className="nl">
           <li><NavLink to="top">Home</NavLink></li>
-          <li><NavLink to="about">About Us</NavLink></li>
+          <li><NavLink page={ROUTES.about}>About Us</NavLink></li>
           {dropdown(
             'svc',
             'Services',
             SERVICES.map((s) => (
-              <li key={s.label}><NavLink to="slide" index={s.i}>{s.label}</NavLink></li>
+              <li key={s.page}><NavLink page={s.page}>{s.label}</NavLink></li>
             ))
           )}
           {dropdown(
             'proj',
             'Projects',
             PROJECTS.map((p) => (
-              <li key={p}><NavLink to="proj">{p}</NavLink></li>
+              <li key={p.page}><NavLink page={p.page}>{p.label}</NavLink></li>
             ))
           )}
           <li>
-            <button type="button" className="lk2" onClick={() => openEnquiry('Career / Job enquiry')}>Career</button>
+            <NavLink page={ROUTES.career}>Career</NavLink>
           </li>
-          <li><NavLink to="clients">Clients</NavLink></li>
-          <li><NavLink to="contact">Contact Us</NavLink></li>
+          <li><NavLink page={ROUTES.clients}>Clients</NavLink></li>
+          <li><NavLink page={ROUTES.contact}>Contact Us</NavLink></li>
         </ul>
 
         <span className="nr">
@@ -144,13 +181,13 @@ export default function Navbar() {
       <div id="mm" className={menuOpen ? 'open' : ''}>
         <ul>
           <li><NavLink to="top">Home</NavLink></li>
-          <li><NavLink to="about">About Us</NavLink></li>
+          <li><NavLink page={ROUTES.about}>About Us</NavLink></li>
           <li>
             <details>
               <summary>Services<Chevron /></summary>
               <ul>
                 {SERVICES.map((s) => (
-                  <li key={s.label}><NavLink to="slide" index={s.i}>{s.label}</NavLink></li>
+                  <li key={s.page}><NavLink page={s.page}>{s.label}</NavLink></li>
                 ))}
               </ul>
             </details>
@@ -160,16 +197,16 @@ export default function Navbar() {
               <summary>Projects<Chevron /></summary>
               <ul>
                 {PROJECTS.map((p) => (
-                  <li key={p}><NavLink to="proj">{p}</NavLink></li>
+                  <li key={p.page}><NavLink page={p.page}>{p.label}</NavLink></li>
                 ))}
               </ul>
             </details>
           </li>
           <li>
-            <button type="button" className="lk2" onClick={() => openEnquiry('Career / Job enquiry')}>Career</button>
+            <NavLink page={ROUTES.career}>Career</NavLink>
           </li>
-          <li><NavLink to="clients">Clients</NavLink></li>
-          <li><NavLink to="contact">Contact Us</NavLink></li>
+          <li><NavLink page={ROUTES.clients}>Clients</NavLink></li>
+          <li><NavLink page={ROUTES.contact}>Contact Us</NavLink></li>
         </ul>
         <button type="button" className="btn" onClick={() => openEnquiry('General enquiry')}>
           Enquire Here

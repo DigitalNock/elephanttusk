@@ -30,7 +30,7 @@ export default function SiteProvider({ children }) {
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
-    const onResize = () => window.innerWidth > 1180 && setMenuOpen(false);
+    const onResize = () => window.innerWidth >= 1200 && setMenuOpen(false);
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
     return () => {

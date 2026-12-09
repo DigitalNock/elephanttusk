@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { IMAGES } from '@/lib/site';
 import { NavLink } from './Navbar';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 /* Featured project: autoplaying video that wipes in, pauses off-screen. */
 export default function Project() {
@@ -98,7 +100,10 @@ export default function Project() {
           <div><dt>Type</dt><dd>Residential &amp; commercial</dd></div>
           <div><dt>Delivery</dt><dd>Supply and installation, all in house</dd></div>
         </dl>
-        <NavLink to="contact" className="pjb">Start your project</NavLink>
+        <div className="pjbs">
+          <NavLink to="contact" className="pjb">Start your project</NavLink>
+          <MoreLink href={ROUTES.projects}>View all projects</MoreLink>
+        </div>
       </div>
     </section>
   );

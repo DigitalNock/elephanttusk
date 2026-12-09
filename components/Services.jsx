@@ -3,20 +3,22 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { ROUTES } from '@/lib/routes';
+import MoreLink from './MoreLink';
 
 const CARDS = [
-  { title: 'Interiors', text: 'Complete design and fit-out for homes, offices and retail spaces.', tags: ['Residential', 'Commercial'], pic: { backgroundImage: "url('/images/what-we-build/interiors.png')", backgroundSize: 'cover', backgroundPosition: '50% 60%' } },
+  { title: 'Interiors', href: ROUTES.interiorWork, text: 'Complete design and fit-out for homes, offices and retail spaces.', tags: ['Residential', 'Commercial'], pic: { backgroundImage: "url('/images/what-we-build/interiors.webp')", backgroundSize: 'cover', backgroundPosition: '50% 60%' } },
 
-  { title: 'Marble, Granite & Tiles', text: 'Premium stone and tile supplied and installed by our own fitters.', tags: ['Marble', 'Granite', 'Tiles', 'With installation'], pic: { backgroundImage: "url('/images/what-we-build/marble-granite-and-tiles.png')", backgroundSize: '300%', backgroundPosition: '50% 12%' } },
+  { title: 'Marble, Granite & Tiles', href: ROUTES.marble, text: 'Premium stone and tile supplied and installed by our own fitters.', tags: ['Marble', 'Granite', 'Tiles', 'With installation'], pic: { backgroundImage: "url('/images/what-we-build/marble-granite-and-tiles.webp')", backgroundSize: '300%', backgroundPosition: '50% 12%' } },
 
-  { title: 'Furniture', text: 'Made-to-measure pieces built for how each space is used.', tags: ['Residential', 'Commercial'], pic: { backgroundImage: "url('/images/what-we-build/furniture.png')", backgroundSize: '230%', backgroundPosition: '12% 88%' } },
+  { title: 'Furniture', href: ROUTES.furniture, text: 'Made-to-measure pieces built for how each space is used.', tags: ['Residential', 'Commercial'], pic: { backgroundImage: "url('/images/what-we-build/furniture.webp')", backgroundSize: '230%', backgroundPosition: '12% 88%' } },
 
-  { title: 'Paint & Glass Partitions', text: 'Paint supplied and applied cleanly, plus glass partitions that open up a room.', tags: ['Paint supply & apply', 'Glass partition work'], pic: { backgroundImage: "url('/images/what-we-build/paint-and-glass-partitions.png')", backgroundSize: '210%', backgroundPosition: '88% 28%' } },
+  { title: 'Paint & Glass Partitions', href: ROUTES.paintGlass, text: 'Paint supplied and applied cleanly, plus glass partitions that open up a room.', tags: ['Paint supply & apply', 'Glass partition work'], pic: { backgroundImage: "url('/images/what-we-build/paint-and-glass-partitions.webp')", backgroundSize: '210%', backgroundPosition: '88% 28%' } },
 ];
 
 const COLORS = [0xa37036, 0xd2a465, 0x1c1a17, 0xd8c3a5];
 
-/* "What we build": horizontal card track on desktop with a Three.js
+/* "What we build": horizontal card track on desktop (1200px+), card grid on tablet/mobile, with a Three.js
    wireframe form behind it that turns and changes colour with scroll. */
 export default function Services() {
   const wrapRef = useRef(null);
@@ -53,7 +55,7 @@ export default function Services() {
       const h = canvas.clientHeight;
       renderer.setSize(w, h, false);
       cam.aspect = w / h;
-      cam.position.z = w < 700 ? 13 : 9;
+      cam.position.z = w < 777 ? 13 : 9;
       cam.updateProjectionMatrix();
     };
     if (renderer) renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -75,7 +77,7 @@ export default function Services() {
 
     // --- scroll behaviour
     const mm = gsap.matchMedia();
-    mm.add('(min-width:861px)', () => {
+    mm.add('(min-width:1200px)', () => {
       const fit = () => {
         wrap.style.height = window.innerHeight + Math.max(0, tr.scrollWidth - window.innerWidth) + window.innerHeight * 0.3 + 'px';
       };
@@ -101,7 +103,7 @@ export default function Services() {
         wrap.style.height = '';
       };
     });
-    mm.add('(max-width:860px)', () => {
+    mm.add('(max-width:1199px)', () => {
       gsap.utils.toArray('.card', sec).forEach((c) =>
         gsap.from(c, { opacity: 0, y: 60, duration: 1, scrollTrigger: { trigger: c, start: 'top 88%' } })
       );
@@ -137,6 +139,7 @@ export default function Services() {
                   <li key={t}>{t}</li>
                 ))}
               </ul>
+              <MoreLink href={c.href} className="mt">Know more</MoreLink>
             </article>
           ))}
         </div>

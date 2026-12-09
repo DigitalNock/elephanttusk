@@ -8,11 +8,12 @@ import { SITE } from '@/lib/site';
 /* WhatsApp chat + back-to-top buttons. */
 export default function FloatingButtons() {
   const [showUp, setShowUp] = useState(false);
-  const [small, setSmall] = useState(false);
+  // 'sm' = phones up to 480px, 'md' = mobile up to 776px, 'lg' = tablet and desktop, 'xl' = 1920px+
+  const [tier, setTier] = useState('lg');
 
   useEffect(() => {
     const onScroll = () => setShowUp(window.scrollY > window.innerHeight * 0.8);
-    const onResize = () => setSmall(window.innerWidth < 600);
+    const onResize = () => setTier(window.innerWidth <= 480 ? 'sm' : window.innerWidth <= 776 ? 'md' : window.innerWidth >= 1920 ? 'xl' : 'lg');
     onScroll();
     onResize();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -38,15 +39,15 @@ export default function FloatingButtons() {
     pointerEvents: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center',
     borderRadius: '50%', cursor: 'pointer', border: 0, padding: 0,
   };
-  const wa = small ? 56 : 64;
-  const up = small ? 48 : 56;
+  const SIZES = { sm: [52, 44, '1rem', '1.1rem'], md: [56, 48, '1.4rem', '1.4rem'], lg: [64, 56, '1.9rem', '1.6rem'], xl: [74, 64, '2.4rem', '1.9rem'] };
+  const [wa, up, edge, gap] = SIZES[tier];
 
   return (
     <div
       className="fab"
       style={{
-        position: 'fixed', right: '1.9rem', bottom: '1.4rem', zIndex: 2147483000, display: 'flex',
-        flexDirection: 'column', alignItems: 'center', gap: '1.6rem', pointerEvents: 'none',
+        position: 'fixed', right: `max(${edge}, env(safe-area-inset-right, 0px))`, bottom: `calc(${tier === 'lg' ? '1.4rem' : edge} + env(safe-area-inset-bottom, 0px))`,
+        zIndex: 2147483000, display: 'flex', flexDirection: 'column', alignItems: 'center', gap, pointerEvents: 'none',
       }}
     >
       <a
@@ -57,7 +58,7 @@ export default function FloatingButtons() {
         aria-label="Chat on WhatsApp"
         style={{ ...base, width: wa, height: wa, background: '#25d366', color: '#fff' }}
       >
-        <FaWhatsapp size={34} aria-hidden="true" />
+        <FaWhatsapp size={Math.round(wa * 0.53)} aria-hidden="true" />
       </a>
       <button
         className="up"
